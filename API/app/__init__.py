@@ -1,5 +1,6 @@
 import os
 from flask import Flask, jsonify
+from flask_cors import CORS
 from pymongo import MongoClient
 from dotenv import load_dotenv
 from .routes.auth import auth_bp
@@ -13,6 +14,18 @@ from .controllers.ventas import ventas_bp
 def create_app():
     load_dotenv()
     app = Flask(__name__)
+    CORS(
+        app,
+        resources={
+            r"/*": {
+                "origins": [
+                    r"^https?://localhost(?::\d+)?$",
+                    r"^https?://127\.0\.0\.1(?::\d+)?$",
+                    "null",
+                ]
+            }
+        },
+    )
     app.config["JWT_SECRET"] = os.getenv("JWT_SECRET", "")
     app.config["API_USERNAME"] = os.getenv("API_USERNAME", "")
     app.config["API_PASSWORD"] = os.getenv("API_PASSWORD", "")

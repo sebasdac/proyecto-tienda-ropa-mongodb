@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda Ropa | Administración</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">TR</span><strong>Tienda Ropa</strong></div>
+    <nav class="nav" aria-label="Navegación principal">
+      <button class="nav-item active" data-view="prendas">Prendas</button>
+      <button class="nav-item" data-view="usuarios">Usuarios</button>
+      <button class="nav-item" data-view="marcas">Marcas</button>
+      <button class="nav-item" data-view="ventas">Ventas</button>
+      <button class="nav-item" data-view="reportes">Reportes</button>
+    </nav>
+    <button id="logout-button" class="logout">Cerrar sesión</button>
+  </aside>
+
+  <main class="workspace">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Panel administrativo</p>
+        <h1 id="view-title">Prendas</h1>
+      </div>
+      <button id="add-button" class="primary-button">Nueva prenda</button>
+    </header>
+
+    <section id="content" class="content" aria-live="polite"></section>
+  </main>
+
+  <div id="login-modal" class="modal-backdrop">
+    <div class="login-card" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <span class="brand-mark large">TR</span>
+      <h2 id="login-title">Acceso administrativo</h2>
+
+      <form id="login-form">
+        <label>Usuario<input id="login-user" name="usuario" autocomplete="username" required></label>
+        <label>Contraseña<input id="login-password" name="contrasena" type="password" autocomplete="current-password" required></label>
+        <p id="login-error" class="error" role="alert"></p>
+        <button class="primary-button full" type="submit">Iniciar sesión</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="prenda-modal" class="modal-backdrop hidden">
+    <div class="form-card" role="dialog" aria-modal="true" aria-labelledby="prenda-title">
+      <div class="modal-heading">
+        <h2 id="prenda-title">Nueva prenda</h2>
+        <button id="close-prenda-modal" class="icon-button" aria-label="Cerrar">×</button>
+      </div>
+      <form id="prenda-form" class="grid-form">
+        <input type="hidden" id="prenda-id">
+        <label>Nombre<input id="prenda-nombre" required></label>
+        <label>Categoría<input id="prenda-categoria" required></label>
+        <label>Marca<input id="prenda-marca" required></label>
+        <label>Talla<input id="prenda-talla" required></label>
+        <label>Color<input id="prenda-color" required></label>
+        <label>Precio<input id="prenda-precio" type="number" min="0" step="0.01" required></label>
+        <label>Stock<input id="prenda-stock" type="number" min="0" step="1" required></label>
+        <div class="form-actions">
+          <button id="cancel-prenda" type="button" class="secondary-button">Cancelar</button>
+          <button type="submit" class="primary-button">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

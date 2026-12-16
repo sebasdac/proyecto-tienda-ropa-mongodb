@@ -30,6 +30,12 @@ proyecto-tienda-ropa-mongodb/
 ├── database/
 │   └── database.js
 │
+├── FrontEnd/
+│   ├── index.html
+│   ├── styles.css
+│   ├── app.js
+│   └── README.md
+│
 ├── API/
 │   ├── app/
 │   │   ├── controllers/
@@ -60,7 +66,7 @@ proyecto-tienda-ropa-mongodb/
 └── README.md
 ```
 
-La API está dividida en modelos, controladores, servicios y rutas. No incluye una interfaz gráfica: las peticiones se realizan con Postman u otro cliente HTTP.
+La API está dividida en modelos, controladores, servicios y rutas. El Proyecto 3 agrega una interfaz independiente en `FrontEnd/`; las peticiones se realizan desde JavaScript mediante AJAX/fetch y también puede probarse la API con Postman.
 
 ## Colecciones
 
@@ -217,6 +223,7 @@ Desarrollar una API que permita realizar operaciones CRUD (crear, consultar, act
    ```
 
 La dirección local de la API es **`http://127.0.0.1:5000`**.
+La API permite solicitudes desde páginas servidas en `localhost` o `127.0.0.1` (en cualquier puerto), así como desde archivos HTML abiertos directamente (`file://`). Si instalaste las dependencias antes de agregar `Flask-Cors`, actualízalas desde la carpeta `API` con `pip install -r requirements.txt`.
 
 ## Autenticación con Bearer Token
 
@@ -480,8 +487,54 @@ Para probarla:
 - Es necesario mantener el servidor MongoDB en ejecución para realizar las consultas.
 - La base configurada en `.env` debe ser la misma que contiene los datos (`tiendaRopa`).
 - El token es obligatorio para los endpoints de datos y reportes; el Login es público para permitir obtenerlo.
-- El proyecto está orientado a prácticas de API y MongoDB; no incorpora una interfaz gráfica ni un sistema de inventario transaccional.
+- El proyecto está orientado a prácticas de API y MongoDB; el sistema no incorpora transacciones de inventario ni relaciones referenciales estrictas.
+- El front-end se mantiene separado de la API dentro de `FrontEnd/` y consume sus endpoints por HTTP.
 - No deben subirse archivos `.env`, entornos virtuales ni contraseñas al repositorio público.
+
+# Proyecto 3: Front-end con AJAX
+
+## Objetivo
+
+Crear una interfaz web independiente que se conecte a la API por medio de JavaScript, `fetch` y autenticación Bearer. La interfaz permite administrar prendas y consultar las demás colecciones y reportes.
+
+## Ejecutar el proyecto completo
+
+1. Iniciar MongoDB y cargar la base `tiendaRopa` si todavía está vacía.
+2. Configurar y ejecutar la API:
+
+```powershell
+cd API
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python run.py
+```
+
+La API queda disponible en `http://127.0.0.1:5000`.
+
+3. Desde otra terminal, servir el front-end separado:
+
+```powershell
+cd FrontEnd
+python -m http.server 8080
+```
+
+4. Abrir `http://localhost:8080` e iniciar sesión con `API_USERNAME` y `API_PASSWORD` definidos en `API/.env`.
+
+## Funciones del front-end
+
+- CRUD completo de prendas: agregar, consultar, editar y eliminar.
+- Consultas tabulares de usuarios, marcas y ventas.
+- Tabla de marcas con ventas.
+- Tabla de prendas vendidas con cálculo de stock restante.
+- Tabla de las cinco marcas con mayor cantidad vendida.
+- Manejo del token en `sessionStorage` y cierre de sesión.
+
+La configuración principal se encuentra en `FrontEnd/app.js`, mediante la constante `API_BASE_URL`.
+
+## Separación entre API y presentación
+
+`API/` contiene exclusivamente la aplicación Flask y sus archivos de backend. `FrontEnd/` contiene exclusivamente HTML, CSS y JavaScript. No requiere incluir el código de Flask dentro de la carpeta visual.
 
 ## Integrantes
 
